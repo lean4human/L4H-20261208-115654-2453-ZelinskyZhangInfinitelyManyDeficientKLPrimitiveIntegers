@@ -24,6 +24,30 @@
           "value": "猜想考察两种因数和的阈值能否在任意大的整数上分离。对每个这样的 $n$，其对数因数和已达到非负而所有正真因数仍严格为负，同时 $\\sigma(n)$ 严格小于 $2n$。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero is excluded; 1 has KL(1) = −log 2. Perfect numbers fail the strict deficiency condition; equality KL(n)=0 is allowed while equality KL(d)=0 at a proper divisor is excluded.",
+        "correspondence": {
+          "conclusion": "The set of qualifying integers is infinite, equivalently unbounded in ℕ.",
+          "correspondence": "The fixed README and Target.lean match all four anchored clauses. The published English and Chinese texts give the same mathematical conditions.",
+          "definitions": "The positive divisor sum σ, equation (6) and Definition 1 are all retained. Real.log and Nat.totient supply the real logarithmic divisor weight.",
+          "hypotheses": "Positive integers are the domain. Strict deficiency and the proper-divisor conditions define membership.",
+          "reviewer": "site-review-B-RABmFo-kPeUojqecdKukll92kctl-vKR2XcEfowBE",
+          "scope": "The full Conjecture 15 has no parity restriction and includes the weak KL threshold at n and the strict KL threshold at each proper divisor. The two adjacent questions and Conjecture 22 specify different propositions.",
+          "source_statement": "Conjecture 15 on p. 12 states “There are infinitely many n which are deficient and KL-primitive.”"
+        },
+        "dependencies": "The target uses Mathlib divisor sums, finite divisor sets, totient, logarithm and infinitude. The separate proof calls D5.S3.Arith.Abundancy.ZelinskyZhangKLPrimitive.result at commit 319003fd4fb142c40fd66dcc33ac1295944461b1 and transfers the real inequality to ℕ.",
+        "domains": "Positive integers n and their positive divisors, natural-valued divisor sum and totient, real logarithmic sum.",
+        "evidence": {
+          "audit_sha256": "2bd0b28b6de0edfba45770aed372c995263e5eaab424250525d72f215ae7746e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b92a9e32bcd946bac86536051559f71de47c2f3b7c1a1f006d755c4bb8a39d04"
+        },
+        "nonvacuity": "The original article gives deficient examples of KL-primitive integers such as 110. The pinned result establishes arbitrarily large witnesses, with both properties simultaneously satisfied.",
+        "preparer": "site-publication-4580e0b8b134f197f6cc7891337ba8ef715f249e",
+        "reviewer": "site-review-B-RABmFo-kPeUojqecdKukll92kctl-vKR2XcEfowBE",
+        "source_sha256": "37b2adcd55c1ad7f5209c713790b72d07c516e0023d6800dd93b4520659ab30c",
+        "target_digest": "8c53cc98751dfa6a20f3b510d28dd331cd4128f1aca1e0beb8f15ac78a5d819b"
+      },
       "source": {
         "authors": [
           "Joshua Zelinsky",
@@ -35,7 +59,7 @@
         "revision": "4580e0b8b134f197f6cc7891337ba8ef715f249e",
         "sha256": "37b2adcd55c1ad7f5209c713790b72d07c516e0023d6800dd93b4520659ab30c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8c53cc98751dfa6a20f3b510d28dd331cd4128f1aca1e0beb8f15ac78a5d819b"
     }
   }

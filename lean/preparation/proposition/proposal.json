@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$$\\mathrm{KL}(n)=\\sum_{d\\mid n} d\\log\\frac{d}{2\\varphi(d)}.$$",
+      "id": "kl-sum",
+      "lean_fragment": "∑ d ∈ n.divisors, (d : ℝ) * Real.log ((d : ℝ) / (2 * (Nat.totient d : ℝ)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Call $n$ deficient if $\\sigma(n)<2n$.",
+      "id": "deficiency",
+      "lean_fragment": "ArithmeticFunction.sigma 1 n < 2 * n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Call $n$ KL-primitive if $\\mathrm{KL}(n)\\geq 0$ and $\\mathrm{KL}(d)<0$ for every positive divisor $d$ of $n$ with $d<n$.",
+      "id": "kl-primitivity",
+      "lean_fragment": "0 ≤ zelinskyZhangKL n ∧ ∀ d ∈ n.divisors, d < n → zelinskyZhangKL d < 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "There are infinitely many positive integers that are both deficient and KL-primitive.",
+      "id": "infinitely-many",
+      "lean_fragment": "Set.Infinite {n : ℕ | 0 < n ∧ ArithmeticFunction.sigma 1 n < 2 * n ∧\n    zelinskyZhangKLPrimitive n}",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4580e0b8b134f197f6cc7891337ba8ef715f249e",
+  "reading": {
+    "en": {
+      "contribution": "The target preserves the full infinitude conjecture with the strict deficiency and exact proper-divisor tests. The upstream constructive argument crosses the KL threshold using prime-tail sums with a positive margin for deficiency, then extracts a minimal divisor.",
+      "credit": "Joshua Zelinsky and Kyle Zhang proposed Conjecture 15 in arXiv:2501.04209v1 (8 January 2025), retained on p. 12 of v2 (6 February 2025). TrureTuring supplies the full Lean theorem at commit 319003fd4fb142c40fd66dcc33ac1295944461b1, declaration D5.S3.Arith.Abundancy.ZelinskyZhangKLPrimitive.result, lines 371–401.",
+      "motivation": "The paper studies the relation between the ordinary divisor-sum threshold and the logarithmic threshold obtained from the totient and divisor weights. Conjecture 15 asks whether they separate at infinitely many KL-minimal integers.",
+      "statement": "For a positive integer $n$, let $\\sigma(n)$ be the sum of its positive divisors and let $\\varphi$ be Euler's totient function. Define\n\n$$\\mathrm{KL}(n)=\\sum_{d\\mid n} d\\log\\frac{d}{2\\varphi(d)}.$$\n\nwhere the sum is over all positive divisors of $n$ and $\\log$ is the natural logarithm. Call $n$ deficient if $\\sigma(n)<2n$. Call $n$ KL-primitive if $\\mathrm{KL}(n)\\geq 0$ and $\\mathrm{KL}(d)<0$ for every positive divisor $d$ of $n$ with $d<n$.\n\nThere are infinitely many positive integers that are both deficient and KL-primitive.",
+      "title": "Zelinsky–Zhang Conjecture 15 on infinitely many deficient KL-primitive integers"
+    },
+    "zh": {
+      "contribution": "冻结目标完整保留无穷性、严格亏性及每个正真因数的条件。上游构造利用素数尾和达到 KL 阈值，同时保留严格亏性的余量，再提取最小的 KL 非负因数。",
+      "credit": "Joshua Zelinsky 与 Kyle Zhang 于 arXiv:2501.04209v1（2025 年 1 月 8 日）提出猜想 15，v2（2025 年 2 月 6 日）第 12 页保留该猜想。TrureTuring 在固定提交 319003fd4fb142c40fd66dcc33ac1295944461b1 中提供完整 Lean 定理 D5.S3.Arith.Abundancy.ZelinskyZhangKLPrimitive.result（第 371–401 行）。",
+      "motivation": "原论文研究普通因数和阈值与由欧拉函数和因数权重构成的对数和阈值之间的关系。猜想 15 询问两种阈值能否在无穷多个 KL 本原数上分离。",
+      "statement": "对正整数 $n$，记 $\\sigma(n)$ 为其所有正因数之和，$\\varphi$ 为欧拉函数。定义\n\n$$\\mathrm{KL}(n)=\\sum_{d\\mid n} d\\log\\frac{d}{2\\varphi(d)}.$$\n\n其中求和遍及 $n$ 的所有正因数，$\\log$ 为自然对数。若 $\\sigma(n)<2n$，则称 $n$ 为亏数。若 $\\mathrm{KL}(n)\\geq 0$，且 $n$ 的每个满足 $d<n$ 的正因数 $d$ 都有 $\\mathrm{KL}(d)<0$，则称 $n$ 为 KL 本原数。\n\n既是亏数又是 KL 本原数的正整数有无穷多个。",
+      "title": "Zelinsky–Zhang 猜想 15：亏的 KL 本原数有无穷多个"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-115654-2453-ZelinskyZhangInfinitelyManyDeficientKLPrimitiveIntegers",
+  "review_scope": {
+    "boundary_cases": "Zero is excluded; 1 has KL(1) = −log 2. Perfect numbers fail the strict deficiency condition; equality KL(n)=0 is allowed while equality KL(d)=0 at a proper divisor is excluded.",
+    "correspondence": {
+      "conclusion": "The set of qualifying integers is infinite, equivalently unbounded in ℕ.",
+      "correspondence": "The fixed README and Target.lean match all four anchored clauses. The published English and Chinese texts give the same mathematical conditions.",
+      "definitions": "The positive divisor sum σ, equation (6) and Definition 1 are all retained. Real.log and Nat.totient supply the real logarithmic divisor weight.",
+      "hypotheses": "Positive integers are the domain. Strict deficiency and the proper-divisor conditions define membership.",
+      "reviewer": "site-review-B-RABmFo-kPeUojqecdKukll92kctl-vKR2XcEfowBE",
+      "scope": "The full Conjecture 15 has no parity restriction and includes the weak KL threshold at n and the strict KL threshold at each proper divisor. The two adjacent questions and Conjecture 22 specify different propositions.",
+      "source_statement": "Conjecture 15 on p. 12 states “There are infinitely many n which are deficient and KL-primitive.”"
+    },
+    "dependencies": "The target uses Mathlib divisor sums, finite divisor sets, totient, logarithm and infinitude. The separate proof calls D5.S3.Arith.Abundancy.ZelinskyZhangKLPrimitive.result at commit 319003fd4fb142c40fd66dcc33ac1295944461b1 and transfers the real inequality to ℕ.",
+    "domains": "Positive integers n and their positive divisors, natural-valued divisor sum and totient, real logarithmic sum.",
+    "nonvacuity": "The original article gives deficient examples of KL-primitive integers such as 110. The pinned result establishes arbitrarily large witnesses, with both properties simultaneously satisfied.",
+    "preparer": "site-publication-4580e0b8b134f197f6cc7891337ba8ef715f249e",
+    "reviewer": "site-review-B-RABmFo-kPeUojqecdKukll92kctl-vKR2XcEfowBE",
+    "source_sha256": "37b2adcd55c1ad7f5209c713790b72d07c516e0023d6800dd93b4520659ab30c",
+    "target_digest": "8c53cc98751dfa6a20f3b510d28dd331cd4128f1aca1e0beb8f15ac78a5d819b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Joshua Zelinsky",
+      "Kyle Zhang"
+    ],
+    "locator": "Section 4, Conjecture 15, printed and PDF page 12.",
+    "path": "README.md",
+    "prior_credit": "Zelinsky and Zhang state Conjecture 15 after giving finite examples and describing a construction conditional on primes of the forms 2^k + 1 or 2^k + 3. TrureTuring proves the full conjecture by showing that for every natural bound B there is a positive deficient KL-primitive n > B. See D5.S3.Arith.Abundancy.ZelinskyZhangKLPrimitive.result at commit 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+    "revision": "4580e0b8b134f197f6cc7891337ba8ef715f249e",
+    "sha256": "37b2adcd55c1ad7f5209c713790b72d07c516e0023d6800dd93b4520659ab30c"
+  },
+  "source_digest": "37b2adcd55c1ad7f5209c713790b72d07c516e0023d6800dd93b4520659ab30c",
+  "sources": {
+    "README.md": {
+      "sha256": "37b2adcd55c1ad7f5209c713790b72d07c516e0023d6800dd93b4520659ab30c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecialFunctions.Log.Basic\nimport Mathlib.Data.Finset.NatDivisors\nimport Mathlib.Data.Nat.Totient\nimport Mathlib.NumberTheory.ArithmeticFunction.Misc\nimport Mathlib.Order.Interval.Finset.Basic\n\nopen scoped BigOperators\n\n/-- The divisor-weighted logarithmic sum in equation (6). -/\nnoncomputable def zelinskyZhangKL (n : ℕ) : ℝ :=\n  ∑ d ∈ n.divisors, (d : ℝ) * Real.log ((d : ℝ) / (2 * (Nat.totient d : ℝ)))\n\n/-- Definition 1, with strict negativity on every positive proper divisor. -/\ndef zelinskyZhangKLPrimitive (n : ℕ) : Prop :=\n  0 ≤ zelinskyZhangKL n ∧ ∀ d ∈ n.divisors, d < n → zelinskyZhangKL d < 0\n\n/-- Zelinsky–Zhang Conjecture 15. -/\ndef wishpool_target_prop : Prop :=\n  Set.Infinite {n : ℕ | 0 < n ∧ ArithmeticFunction.sigma 1 n < 2 * n ∧\n    zelinskyZhangKLPrimitive n}\n",
+    "state": "preparing",
+    "target_digest": "8c53cc98751dfa6a20f3b510d28dd331cd4128f1aca1e0beb8f15ac78a5d819b"
+  },
+  "target_id": "proposition"
+}

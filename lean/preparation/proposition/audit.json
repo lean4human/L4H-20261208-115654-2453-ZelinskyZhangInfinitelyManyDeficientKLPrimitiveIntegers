@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The divisor 1 is included and contributes −log 2, and n itself is included.",
+      "clause": "kl-sum",
+      "conclusion": "The expression is equation (6), with the divisor weight d and the factor 2 inside the logarithm.",
+      "definitions": "Nat.divisors enumerates positive divisors for n > 0, Nat.totient is Euler’s totient, and Real.log is natural logarithm.",
+      "dependencies": "Mathlib.Analysis.SpecialFunctions.Log.Basic, Mathlib.Data.Finset.NatDivisors and Mathlib.Data.Nat.Totient.",
+      "hypotheses": "The denominator 2*φ(d) is positive for each positive d. The quotient and weighted sum are real.",
+      "nonvacuity": "For any positive n the divisor set is finite and nonempty, and every logarithm input is positive.",
+      "quantifiers": "Each positive divisor d of a positive n occurs once.",
+      "scope_and_credit": "Equation (6) on p. 2 of arXiv:2501.04209v2. The totient discussion is on p. 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality at a perfect number is excluded. n=1 is deficient but fails KL-primitivity.",
+      "clause": "deficiency",
+      "conclusion": "The sum must be strictly below 2n.",
+      "definitions": "ArithmeticFunction.sigma 1 n is the sum of all positive divisors by sigma_one_apply.",
+      "dependencies": "Mathlib.NumberTheory.ArithmeticFunction.Misc; the natural inequality is equivalent to the real inequality after coercion.",
+      "hypotheses": "n is positive in the set comprehension.",
+      "nonvacuity": "The predicate holds, for example, at 1 and at every prime.",
+      "quantifiers": "The inequality is imposed on each member n of the infinite set.",
+      "scope_and_credit": "Deficient integers are defined on p. 2, immediately before equation (4).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=1 the divisor test is empty, while KL(1)=−log 2 excludes it. A proper divisor with KL(d)=0 would violate the condition.",
+      "clause": "kl-primitivity",
+      "conclusion": "This is exactly Definition 1, including the equality boundary at KL(n)=0.",
+      "definitions": "For n > 0, membership in n.divisors is equivalent to d ∣ n with d > 0; d < n selects the proper divisors.",
+      "dependencies": "The preceding KL definition and Mathlib divisor membership lemmas.",
+      "hypotheses": "The whole number has nonnegative KL. Every proper divisor is required to have strictly negative KL.",
+      "nonvacuity": "The original paper lists finite examples including 6 and 110; the upstream theorem supplies unbounded witnesses satisfying both predicates.",
+      "quantifiers": "All positive proper divisors d of n are universally tested.",
+      "scope_and_credit": "Definition 1, section 4, p. 12, arXiv:2501.04209v2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is excluded; neither parity nor prime-factor restrictions are imposed.",
+      "clause": "infinitely-many",
+      "conclusion": "Infinitely many integers simultaneously satisfy the two properties.",
+      "definitions": "Positive integers correspond to natural numbers with 0 < n. Set.Infinite counts distinct integers.",
+      "dependencies": "Mathlib Set.infinite_iff_exists_gt and Set.infinite_of_forall_exists_gt establish the bounded-existence formulation.",
+      "hypotheses": "Positivity, strict deficiency and KL-primitivity are the only membership conditions.",
+      "nonvacuity": "Infinitude is a substantive claim about the defined set; the pinned upstream declaration supplies witnesses for every B.",
+      "quantifiers": "Infinitude of the set of all natural numbers satisfying the conjunction is equivalent to existence of a witness greater than each natural bound.",
+      "scope_and_credit": "Conjecture 15, section 4, p. 12, stated by Joshua Zelinsky and Kyle Zhang in v1 on 8 January 2025 and retained in v2 on 6 February 2025. Question 1 concerns primitive non-deficiency and Question 2 adds oddness.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b92a9e32bcd946bac86536051559f71de47c2f3b7c1a1f006d755c4bb8a39d04",
+  "repository": "lean4human/L4H-20261208-115654-2453-ZelinskyZhangInfinitelyManyDeficientKLPrimitiveIntegers",
+  "reviewer_operation": "site-review-B-RABmFo-kPeUojqecdKukll92kctl-vKR2XcEfowBE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed PDF and HTML of Zelinsky–Zhang arXiv:2501.04209v2 identify the exact Conjecture 15 on page 12 and both cited definitions on pages 2 and 12. All four mathematical clauses match the frozen README at commit 4580e0b8b134f197f6cc7891337ba8ef715f249e and the exact Target.lean with digest 8c53cc98751dfa6a20f3b510d28dd331cd4128f1aca1e0beb8f15ac78a5d819b. The submitted English and Chinese statements and publication metadata retain the same domain, inequality directions, universal proper-divisor test, infinitude, authors, and year. The authors’ finite examples and conditional prime construction leave the infinitude conjecture open in the cited version. The pinned TrureTuring result quantifies over every natural bound. The adjacent questions concern primitive non-deficiency and odd deficiency respectively; Conjecture 22 concerns a different logarithmic sum. The public and administrator snapshots plus the later import queue have no equivalent entry aside from this publication.",
+  "source_digest": "37b2adcd55c1ad7f5209c713790b72d07c516e0023d6800dd93b4520659ab30c",
+  "target_id": "proposition"
+}
